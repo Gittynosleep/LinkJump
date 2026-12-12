@@ -6,6 +6,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.net.Uri;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
 
 import java.util.regex.Matcher;
@@ -22,6 +23,10 @@ public class MainActivity extends Activity {
         super.onWindowFocusChanged(hasFocus);
         if (!hasFocus || done) return;
         done = true;
+
+        // Close any keyboard left open by the previous app.
+        getSystemService(InputMethodManager.class)
+                .hideSoftInputFromWindow(getWindow().getDecorView().getWindowToken(), 0);
 
         String link = copiedLink();
         if (link == null) {
