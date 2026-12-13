@@ -3,19 +3,6 @@ plugins { id 'com.android.application' }
 android {
     namespace 'com.diego.linkjump'
     compileSdk 35
-    // The key comes from a GitHub secret; it is never stored in the repo.
-    // The password only opens that file, so it can be public.
-    signingConfigs {
-        release {
-            storeFile file(System.getenv('SIGNING_KEYSTORE') ?: 'missing.p12')
-            storePassword 'android'
-            keyAlias 'linkjump'
-            keyPassword 'android'
-        }
-    }
-    buildTypes {
-        release { signingConfig signingConfigs.release }
-    }
     defaultConfig {
         applicationId 'com.diego.linkjump'
         minSdk 30
